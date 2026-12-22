@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Functions Excercise </title>
+  </head>
+  <body>
+
+
+    
+    <script>
+const initialVelocity = 20;
+const angle = 30;
+
+if (initialVelocity>0)
+{function horizontal(velocity, angle)
+  { const angleInRadians = angle * Math.PI / 180;
+  return velocity * Math.cos(angleInRadians);}
+
+  
+ const horizontalanswer = horizontal(initialVelocity, angle);
+ console.log(horizontalanswer);
+      
+if (horizontalanswer>0) {console.log('horizontal velocity is positive') }
+  else if (horizontalanswer===0) {console.log("horizontal velocity is 0")}
+   else {console.log("horizontal velocity is negative")}   
+
+  
+      function vertical(velocity,angle)
+
+      {const angleInRadians = angle * Math.PI / 180;
+      return velocity * Math.sin(angleInRadians);}
+
+const verticalanswer = vertical(initialVelocity, angle);
+console.log(verticalanswer);
+      
+if (verticalanswer>0) {console.log('vertical velocity is positive') }
+else if (verticalanswer===0) {console.log("vertical velocity is 0")}
+   else {console.log("vertical velocity is negative")} }
+
+  
+else {console.log("cannot be caculated as velocity is negative") }
+
+
+          </script>
+  </body>
+</html>
