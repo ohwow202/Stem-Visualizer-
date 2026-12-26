@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Projectile Motion </title>
+  </head>
+  <body>
+    <h1>
+
+     Projectile Motion Stimulator 
+    </h1>
+
+
+    <div class="simulation">
+    <h2>Projectile Trajectory</h2>
+    <canvas id="trajectory" width="600" height="350"></canvas>
+    </div>
+
+<div class="controls">
+
+    <h2>Initial Conditions</h2>
+
+    <label for="angle">Launch Angle (°)</label>
+    <input type="number" id="angle" value="30">
+
+    <label for="velocity">Initial Velocity (m/s)</label>
+    <input type="number" id="velocity" value="20">
+
+    <label for="height">Cliff Height (m)</label>
+    <input type="number" id="height" value="10">
+
+    <button id="adjust">Adjust</button>
+
+
+<label for ="verticalVelocity"> Vertical Velocity</label>
+  <input type = "number" id ="verticalVelocity" readonly>
+<label for ="horizontalVelocity"> Horizontal Velocity</label>
+  <input type = "number" id ="horizontalVelocity" readonly>
+<label for = "finalVelocity">Impact Speed </label>
+  <input type = "number" id = "finalVelocity" readonly>
+<label for ="TimeOfflight">Time of Flight</label>
+  <input type ="number" id="Timeofflight" readonly>
+  
+</div>
+
+    
+
+    <script>
+
+      const canvas = document.querySelector("#trajectory");
+const ctx = canvas.getContext("2d");
+
+    
+const angle1 = document.querySelector("#angle");
+const angle = Number(angle1.value);
+
+const velocity1 = document.querySelector("#velocity");
+const velocity =Number(velocity1.value); 
+
+const height1 = document.querySelector("#height");
+const height = Number(height1.value);
+
+
+function horizontalVelocity ( angle, velocity) 
+{ const angleInRadians = Math.PI*angle/180; 
+return velocity*Math.cos(angleInRadians);  }
+
+      function verticalVelocity ( angle, velocity) 
+{ const angleInRadians = Math.PI*angle/180; 
+return velocity*Math.sin(angleInRadians);  }
+      
+function calculatefinalVelocity(horizontalResult,verticalResult,TimeofFlight)
+      { const verticalImpact = verticalResult - (9.81 * TimeofFlight);
+    return Math.hypot(horizontalResult, verticalImpact);}
+
+      function calculatetimeofflight(verticalResult,height)
+      {return (verticalResult+Math.sqrt( verticalResult**2+ (2*9.81*height)))/9.81;}
+      
+      const adjust = document.querySelector("#adjust")
+
+adjust.onclick = function() {
+  const angle1 = document.querySelector("#angle");
+  const angle = Number(angle1.value);
+
+const velocity1 = document.querySelector("#velocity");
+const velocity =Number(velocity1.value); 
+
+const height1 = document.querySelector("#height");
+const height = Number(height1.value);
+
+const horizontalResult = horizontalVelocity(angle,velocity);
+const verticalResult = verticalVelocity(angle,velocity);
+  const TimeofFlight = calculatetimeofflight (verticalResult,height)
+const finalVelocity = calculatefinalVelocity(horizontalResult,verticalResult,TimeofFlight,);
+
+  
+  document.querySelector("#finalVelocity").value = finalVelocity.toFixed(2);
+  document.querySelector("#verticalVelocity").value = verticalResult.toFixed(2);
+document.querySelector("#horizontalVelocity").value = horizontalResult.toFixed(2);
+  document.querySelector("#Timeofflight").value = TimeofFlight.toFixed(2);
+
+  
+console.log(horizontalResult);
+    console.log(verticalResult); }
+
+      
+    </script>
+  
+
+    </body>
